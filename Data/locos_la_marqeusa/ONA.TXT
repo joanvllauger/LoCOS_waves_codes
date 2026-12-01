@@ -1,0 +1,860 @@
+ona0
+2025/02/17,16:25:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona1
+2025/02/17,17:26:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona2
+2025/02/17,18:27:36
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona3
+2025/02/17,19:28:33
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona4
+2025/02/17,20:29:30
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona5
+2025/02/17,21:30:27
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona6
+2025/02/17,22:31:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona7
+2025/02/17,23:32:21
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona8
+2025/02/18,00:33:18
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona9
+2025/02/18,01:34:14
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona10
+2025/02/18,02:35:11
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona11
+2025/02/18,03:36:09
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona12
+2025/02/18,04:37:05
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona13
+2025/02/18,05:38:01
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona14
+2025/02/18,06:38:58
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona15
+2025/02/18,07:39:56
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona16
+2025/02/18,08:40:51
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona17
+2025/02/18,09:41:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona18
+2025/02/18,10:42:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona19
+2025/02/18,11:43:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona20
+2025/02/18,12:44:37
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona21
+2025/02/18,13:45:32
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona22
+2025/02/18,14:46:28
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona23
+2025/02/18,15:47:25
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona24
+2025/02/18,16:48:19
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona25
+2025/02/18,17:49:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona26
+2025/02/18,18:50:11
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona27
+2025/02/18,19:51:06
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona28
+2025/02/18,20:52:02
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona29
+2025/02/18,21:52:57
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona30
+2025/02/18,22:53:53
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona31
+2025/02/18,23:54:49
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona32
+2025/02/19,00:55:45
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona33
+2025/02/19,01:56:42
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona34
+2025/02/19,02:57:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona35
+2025/02/19,03:58:35
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona36
+2025/02/19,04:59:30
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona37
+2025/02/19,06:00:27
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona38
+2025/02/19,07:01:21
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona39
+2025/02/19,08:02:16
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona40
+2025/02/19,09:03:12
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona41
+2025/02/19,10:04:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona42
+2025/02/19,11:05:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona43
+2025/02/19,12:05:58
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona44
+2025/02/19,13:06:54
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona45
+2025/02/19,14:07:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona46
+2025/02/19,15:08:42
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona47
+2025/02/19,16:09:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona48
+2025/02/19,17:10:34
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona49
+2025/02/19,18:11:30
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona50
+2025/02/19,19:12:25
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona51
+2025/02/19,20:13:22
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona52
+2025/02/19,21:14:18
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona53
+2025/02/19,22:15:14
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona54
+2025/02/19,23:16:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona55
+2025/02/20,00:17:04
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona56
+2025/02/20,01:18:00
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona57
+2025/02/20,02:18:56
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona58
+2025/02/20,03:19:51
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona59
+2025/02/20,04:20:48
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona60
+2025/02/20,05:21:41
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona61
+2025/02/20,06:22:37
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona62
+2025/02/20,07:23:32
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona63
+2025/02/20,08:24:26
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona64
+2025/02/20,09:25:23
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona65
+2025/02/20,10:26:20
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona66
+2025/02/20,11:27:17
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona67
+2025/02/20,12:28:14
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona68
+2025/02/20,13:29:11
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona69
+2025/02/20,14:30:05
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona70
+2025/02/20,15:30:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona71
+2025/02/20,16:31:55
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona72
+2025/02/20,17:32:50
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona73
+2025/02/20,18:33:48
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona74
+2025/02/20,19:34:42
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona75
+2025/02/20,20:35:38
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona76
+2025/02/20,21:36:34
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona77
+2025/02/20,22:37:29
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona78
+2025/02/20,23:38:25
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona79
+2025/02/21,00:39:21
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona80
+2025/02/21,01:40:18
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona81
+2025/02/21,02:41:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona82
+2025/02/21,03:42:10
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona83
+2025/02/21,04:43:05
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona84
+2025/02/21,05:44:02
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona85
+2025/02/21,06:44:58
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona86
+2025/02/21,07:45:53
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona87
+2025/02/21,08:46:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona88
+2025/02/21,09:47:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona89
+2025/02/21,10:48:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona90
+2025/02/21,11:49:34
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona91
+2025/02/21,12:50:30
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona92
+2025/02/21,13:51:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona93
+2025/02/21,14:52:19
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona94
+2025/02/21,15:53:14
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona95
+2025/02/21,16:54:10
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona96
+2025/02/21,17:55:07
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona97
+2025/02/21,18:56:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona98
+2025/02/21,19:57:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona99
+2025/02/21,20:57:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona100
+2025/02/21,21:58:54
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona101
+2025/02/21,22:59:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona102
+2025/02/22,00:00:41
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona103
+2025/02/22,01:01:38
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona104
+2025/02/22,02:02:31
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona105
+2025/02/22,03:03:26
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona106
+2025/02/22,04:04:21
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona107
+2025/02/22,05:05:16
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona108
+2025/02/22,06:06:12
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona109
+2025/02/22,07:07:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona110
+2025/02/22,08:08:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona111
+2025/02/22,09:08:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona112
+2025/02/22,10:09:54
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona113
+2025/02/22,11:10:49
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona114
+2025/02/22,12:11:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona115
+2025/02/22,13:12:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona116
+2025/02/22,14:13:33
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona117
+2025/02/22,15:14:28
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona118
+2025/02/22,16:15:22
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona119
+2025/02/22,17:16:17
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona120
+2025/02/22,18:17:12
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona121
+2025/02/22,19:18:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona122
+2025/02/22,20:19:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona123
+2025/02/22,21:19:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona124
+2025/02/22,22:20:55
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona125
+2025/02/22,23:21:50
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona126
+2025/02/23,00:22:46
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona127
+2025/02/23,01:23:41
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona128
+2025/02/23,02:24:36
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona129
+2025/02/23,03:25:32
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona130
+2025/02/23,04:26:28
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona131
+2025/02/23,05:27:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona132
+2025/02/23,06:28:21
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona133
+2025/02/23,07:29:20
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona134
+2025/02/23,08:30:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona135
+2025/02/23,09:31:10
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona136
+2025/02/23,10:32:05
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona137
+2025/02/23,11:33:02
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona138
+2025/02/23,12:33:57
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona139
+2025/02/23,13:34:53
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona140
+2025/02/23,14:35:52
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona141
+2025/02/23,15:36:48
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona142
+2025/02/23,16:37:46
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona143
+2025/02/23,17:38:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona144
+2025/02/23,18:39:37
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona145
+2025/02/23,19:40:33
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona146
+2025/02/23,20:41:29
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona147
+2025/02/23,21:42:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona148
+2025/02/23,22:43:19
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona149
+2025/02/23,23:44:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona150
+2025/02/24,00:45:11
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona151
+2025/02/24,01:46:07
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona152
+2025/02/24,02:47:04
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona153
+2025/02/24,03:48:01
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona154
+2025/02/24,04:48:55
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona155
+2025/02/24,05:49:51
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona156
+2025/02/24,06:50:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona157
+2025/02/24,07:51:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona158
+2025/02/24,08:52:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona159
+2025/02/24,09:53:36
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona160
+2025/02/24,10:54:32
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona161
+2025/02/24,11:55:28
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona162
+2025/02/24,12:56:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona163
+2025/02/24,13:57:20
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona164
+2025/02/24,14:58:17
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona165
+2025/02/24,15:59:13
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona166
+2025/02/24,17:00:09
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona167
+2025/02/24,18:01:06
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona168
+2025/02/24,19:02:02
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona169
+2025/02/24,20:02:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona170
+2025/02/24,21:03:56
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona171
+2025/02/24,22:04:53
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona172
+2025/02/24,23:05:48
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona173
+2025/02/25,00:06:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona174
+2025/02/25,01:07:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona175
+2025/02/25,02:08:35
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona176
+2025/02/25,03:09:31
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona177
+2025/02/25,04:10:27
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona178
+2025/02/25,05:11:22
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona179
+2025/02/25,06:12:18
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona180
+2025/02/25,07:13:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona181
+2025/02/25,08:14:11
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona182
+2025/02/25,09:15:08
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona183
+2025/02/25,10:16:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona184
+2025/02/25,11:16:59
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona185
+2025/02/25,12:17:56
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona186
+2025/02/25,13:18:53
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona187
+2025/02/25,14:19:50
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona188
+2025/02/25,15:20:50
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona189
+2025/02/25,16:21:44
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona190
+2025/02/25,17:22:39
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona191
+2025/02/25,18:23:35
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona192
+2025/02/25,19:24:31
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona193
+2025/02/25,20:25:28
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona194
+2025/02/25,21:26:24
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona195
+2025/02/25,22:27:20
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona196
+2025/02/25,23:28:17
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona197
+2025/02/26,00:29:13
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona198
+2025/02/26,01:30:10
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona199
+2025/02/26,02:31:06
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona200
+2025/02/26,03:32:02
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona201
+2025/02/26,04:32:58
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona202
+2025/02/26,05:33:54
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona203
+2025/02/26,06:34:50
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona204
+2025/02/26,07:35:47
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona205
+2025/02/26,08:36:43
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona206
+2025/02/26,09:37:40
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona207
+2025/02/26,10:38:37
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona208
+2025/02/26,11:39:33
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona209
+2000/01/01,00:00:15
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona210
+2000/01/01,01:01:12
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona211
+2000/01/01,02:02:09
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona212
+2000/01/01,03:03:06
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona213
+2000/01/01,04:04:03
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf
+ona214
+2000/01/01,05:05:00
+n_fft :1024 SI :230 Tmin :1.00 T_max :20.00
+Hm0 (cm) : 0.00, Tm02(s) : nan, Tm01(s) : nan,Tp(s) : inf

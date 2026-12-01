@@ -1,11 +1,9 @@
-"""Task 1.1: Spectral Estimation Baseline (FFT vs. Welch) for CIEM-LIM Experiment.
+"""Figure 6: Compare LoCOS-Wave and port radar measurements for Palma 2023.
 
-This script benchmarks different spectral estimation methods (Direct FFT vs.
-Welch periodogram with varying segment lengths) to convert bottom pressure
-measurements from the Onadetes wave gauge into sea surface elevation spectra.
-Estimates of significant wave height (Hm0), peak period (Tp), and mean period
-(Tm02) are systematically compared against the CIEM acoustic surface elevation
-gauge (ground truth).
+The script evaluates wave parameters from the Port de Palma experiment and
+compares the LoCOS-Wave estimates with the port radar record. It writes the
+configured performance workbook and figure output under the local figures
+directory.
 
 Authors: Onadetes / LoCOS-Wave Project
 Date: 2026-09-23
@@ -20,7 +18,7 @@ import pandas as pd
 from scipy.signal import butter, filtfilt
 
 from importlib import reload
-from datetime import datetime, timedelta  
+from datetime import datetime, timedelta
 
 import matplotlib.dates as mdates
 from openpyxl import Workbook
@@ -42,7 +40,7 @@ plt.rcParams.update({"font.size": FONT_SIZE})
 def spectrum(signal,dt=0.25,depth_correction=True,wall_correction=False,wall_dist=0,noise_factor=65):
     return wf.calculate_wave_spectrum(
         signal, dt, DEPTH, DEPTH, resolution=1,
-        Tmin=1, Tmax=20.0,  
+        Tmin=1, Tmax=20.0,
         tail_method='steady', nfft=512, overlap=0.5, hmin=0.1,
         depth_correction=depth_correction,
         wall_correction=wall_correction,
@@ -50,8 +48,7 @@ def spectrum(signal,dt=0.25,depth_correction=True,wall_correction=False,wall_dis
         noise_factor=noise_factor)
 
 
-#tests = {'ona_cut':{'tail':'cutoff','t_color':'blue'},
-#        'ona0':{'tail':'steady','t_color':'red'}}
+# The script compares the configured radar and LoCOS-Wave series.
 
 tests = {'ports':{'t_color':'black'},
          'ona0':{'tail':'steady','t_color':'blue'}}
@@ -99,36 +96,18 @@ sl_hourly = np.nanmean(
 time_hourly = ta[:n_hours * samples_per_hour] \
     .reshape(n_hours, samples_per_hour)[:, 0]
 
-# ==============================================================================
-# 4. Main Benchmark & Comparative Analysis
-# ==============================================================================
+# Section 1: Load Port de Palma records and configure analysis outputs.
 """Execute Task 1.1 spectral estimation benchmark."""
 save_folder=Path.cwd() / "figures"
 
 data_folder = Path.cwd() / ".." /  ".." /"Experiment Port de Palma 20230118 - 20230210" /"onadeta0_Palma_20230210"
 general_folder = Path.cwd() / ".." / ".." / "Experiment Port de Palma 20230118 - 20230210"
-print("================================================================================")
-print("TASK 1.1: Spectral Estimation Baseline (FFT vs. Welch) - CIEM Flume Benchmark")
-print("================================================================================")
-print(f"Data file: {data_folder.name}")
-print(f"Flume depth: h = {wf.TOTAL_DEPTH:.2f} m, Sensor depth: z = -{wf.SENSOR_DEPTH:.2f} m")
 
 t,data = wf.load_ona_allfiles(data_folder)
 
-# Interpolate the low-passed port signal onto the experiment timestamps.
-#t0 = time_hourly[0]
-#
-#time_hourly_num = (time_hourly - t0) / np.timedelta64(1, 's')
-#t_num = (t - t0) / np.timedelta64(1, 's')
-#
-#sl_on_t = np.interp(t_num, time_hourly_num, sl_hourly)
-#
-#plt.figure()
-#plt.plot(t,sl_on_t)
+# The hourly port-signal interpolation alternative is inactive.
 
-# --------------------------------------------------------------------------
-# B. Segment-by-Segment Evaluation (Matching Arduino 1024-sample Burst Size)
-# --------------------------------------------------------------------------
+# Section 2: Evaluate each experiment burst and calculate wave parameters.
 #%%
 tests = {'ona0':{'file':"onadeta0_Palma_20230210",'t_color':'blue','noise_factor':65}}
 
@@ -152,17 +131,16 @@ for it,test in enumerate(tests.keys()):
         tps = np.ones(len(t))*np.nan
         fcs = np.ones(len(t))*np.nan
         for n in range(len(t)):#(len(t)-800,len(t)-700):
-            
+
             if dev=='ports':
                 it_ref=np.argmin(abs(ta-np.datetime64(t[n])))
                 ona_p=sl[it_ref:it_ref+1024]
-                #ona_p=sl[it_ref:it_ref+4096]
                 signal=(ona_p-np.mean(ona_p))
                 dt=0.5
                 corr=False
                 wc=False
                 qc_flag = wf.series_qc_flag(signal,num_sigma=10)
-                
+
             else:
                 ona_s = data[n]
                 signal=(ona_s-np.mean(ona_s))/(wf.GRAVITY*wf.WATER_DENSITY)*100
@@ -171,14 +149,11 @@ for it,test in enumerate(tests.keys()):
                 wc=False
                 qc_flag = wf.series_qc_flag(signal,num_sigma=10)
                 signal = wf.high_pass_filter(signal, 30, dt)
-            
+
             wd=1
 
-            #depth = wf.depth_estimation(ona_s,atm_pressure=1000, units="hPa")
-            #depth=8
-            #print(f'{test}, dt={dt}')
 
-            
+
             if qc_flag:
                 p_ona, freq,  df, fcs[n] = spectrum(signal,dt=dt,depth_correction=corr,
                                                     wall_correction=wc, wall_dist=wd,noise_factor=tests[test]['noise_factor'])
@@ -186,29 +161,29 @@ for it,test in enumerate(tests.keys()):
                     hm0[n], tps[n], tm1[n], tm2[n] = wf.calculate_wave_parameters(freq, p_ona, df, f_min=0.05, f_max=0.5)
 
                 if n==nplot:
-                
+
                     plt.semilogy(freq,p_ona,label=f'{test}, Hm0={hm0[n]:.2f}, Tp={tps[n]:.2f}, Tm02={tm2[n]:.2f}')
                     tref=t[n]
 
-                    
+
                     ppp, fff,  df, fc = spectrum(signal,dt=dt,depth_correction=False,wall_correction=False)
                     plt.semilogy(fff,ppp,label=f'non corrected {test}')
                     plt.semilogy(fff,ppp,label=f'non corrected {test}')
-            elif dev=='raw': 
+            elif dev=='raw':
                 plt.figure()
                 plt.plot(signal)
                 bad_signal=signal.copy()
-                plt.title(f'QC failed for {dev} at {n}') 
-                plt.show()   
-                        
+                plt.title(f'QC failed for {dev} at {n}')
+                plt.show()
+
         time=t.copy()
-        
+
         results[test][dev]['time']=time
         results[test][dev]['fc']=fcs
-    
+
         for cat in list(categories.keys())[2:]:
             results[test][dev][cat]=eval(cat)
-            
+
             if dev=='ports':
                 o = np.array(results[test]['raw'][cat])
                 c = np.array(results[test]['ports'][cat])
@@ -216,8 +191,8 @@ for it,test in enumerate(tests.keys()):
                 o = o[valid]
                 c = c[valid]
 
-                
-                
+
+
                 bias = np.mean(o - c)
                 rmse = np.sqrt(np.mean((o - c)**2))
                 si = (rmse / np.mean(c)) * 100.0 if np.mean(c) > 0 else np.nan
@@ -230,8 +205,6 @@ for it,test in enumerate(tests.keys()):
                     excel_number(bias), excel_number(rmse), excel_number(rel_err*100), excel_number(r),
                 ])
 
-#plt.title(tref)
-#plt.ylim(1e-5,0.3)
 plt.legend()
 
 excel_path = save_folder / EXCEL_OUTPUT_FILE
@@ -264,10 +237,10 @@ for column_cells in worksheet.columns:
         len(str(cell.value)) for cell in column_cells
     ) + 2
 workbook.save(excel_path)
-print(f"Saved performance metrics to: {excel_path}")
+print(f"Saved performance metrics workbook: {excel_path.name}")
 #%%
 # --------------------------------------------------------------------------
-# D. Publication Figures Generation
+# Section 4: Prepare the publication plot helper and parameter panels.
 # --------------------------------------------------------------------------
 print("\nGenerating and saving publication-ready figures...")
 
@@ -285,8 +258,7 @@ def safe_savefig(fig_obj, target_path, dpi=300):
     shutil.move(str(tmp), str(target_path))
 
 
-# Figure 2: Time Series Evolution over Sliding Bursts with Experiment Separation
-#fig, axes = plt.subplots(3, 1, sharex=True, figsize=(14, 10))
+# Section 4: Plot wave-parameter time series and radar comparisons.
 
 params_info = [
     ("hm0", "$H_{m0}$ (m)", 0.0, 0.80),
@@ -312,16 +284,12 @@ fig, axes = plt.subplots(
     figsize=(15, 12),
     gridspec_kw={'width_ratios': [2.5, 1]}
 )
-#x_indices = np.arange(len(results["awac"]["hm0"]))
 t_ini=np.where(np.isfinite(results['ona0']['ports']['hm0']))[0][0]
 
 x_indices = results['ona0']['ports']['time'][t_ini:]
 
 
-#bursts_per_run = len(starts)
 #
-#exp_boundaries = [bursts_per_run - 0.5, 2 * bursts_per_run - 0.5]
-#exp_labels = [
 #    (0.5 * (bursts_per_run - 1), "Experiment 160725_2"),
 #    (bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_3"),
 #    (2 * bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_4"),
@@ -332,14 +300,11 @@ ax = axes[0,0]
 ax.plot(x_indices, results['ona0']["ports"]["hm0"][t_ini:],  color="k",ls='',marker='o', lw=1.4, ms=m_size, label="PdE's radar sensor")
 ax.plot(x_indices, results['ona0']['raw']["hm0"][t_ini:], color='b',marker="o", ls='', ms=m_size, label="LoCOS-wave")
 
-#ax.plot(results['ona2']['raw']["time"], results['ona2']['raw']["hm0"], color='r',marker="o", ls='', ms=m_size, label="LoCOS-wave 2")
 
 ax.set_ylabel("$H_{m0}$ (m)")
-#ax.set_title("Wave Parameter Evolution across Sliding Burst Windows (1024 samples / 256 s each)", fontsize=12, pad=22)
 (_, _, lim_min, lim_max)=params_info[0]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="lower right", framealpha=0.9)
 fig.legend(
     loc='upper left',
     bbox_to_anchor=(0.05, 0.68),
@@ -359,46 +324,34 @@ ax = axes[1,0]
 ax.plot(x_indices, results['ona0']["ports"]["tps"][t_ini:],  color="k",ls='',marker='o', lw=1.4, ms=m_size, label="PdE radar sensor")
 ax.plot(x_indices, results['ona0']['raw']["tps"][t_ini:], color='b',marker="o", ls='', ms=m_size, label="LoCOS-wave")
 
-#ax.plot(results['ona2']['raw']["time"], results['ona2']['raw']["tps"], color='r',marker="o", ls='', ms=m_size, label="LoCOS-wave 2")
-#ax.plot(x_indices, results["fft_raw"]["tp_ona"], "r:^", lw=1.2, ms=4, label="LoCOS-wave Direct FFT ($N=1024$)")
 ax.set_ylabel("$T_p$ (s)")
 (_, _, lim_min, lim_max)=params_info[1]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="upper right", framealpha=0.9)
 
 # Subplot 3: Tm02
 ax = axes[2,0]
 ax.plot(x_indices, results['ona0']["ports"]["tm2"][t_ini:],  color="k",ls='',marker='o', lw=1.4, ms=m_size, label="PdE radar sensor")
 ax.plot(x_indices, results['ona0']['raw']["tm2"][t_ini:], color='b',marker="o", ls='', ms=m_size, label="LoCOS-wave")
 
-#ax.plot(results['ona2']['raw']["time"], results['ona2']['raw']["tm2"], color='r',marker="o", ls='', ms=m_size, label="LoCOS-wave 2")
-#ax.set_xlabel("Burst Window Index (256 s each, 50% overlap)", fontsize=11)
 ax.set_ylabel("$T_{m02}$ (s)")
 (_, _, lim_min, lim_max)=params_info[2]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="lower right",  framealpha=0.9)
 
-#plt.tight_layout()
 #fig2_path = save_folder / "Fig2a_timeseries_comparison.png"
 #safe_savefig(fig, fig2_path, dpi=300)
-#plt.close(fig)
-#print(f"Saved: {fig2_path.name}")
 
-# Figure 3: Comprehensive Multi-Method Scatter Plots (3x3 Grid: FFT, Welch L=512, Welch L=256)
+# Section 5: Plot density scatter comparisons with linear fits.
 methods_to_plot = [
     ("ports", "Direct FFT (N=1024, Boxcar)", "red"),
     ("interp", "Welch (L=256, 50% overlap)", "blue"),
 ]
 
 for ax in axes[:, 0]:
-    #ax.tick_params(axis="x", labelrotation=20)
-    #plt.setp(ax.get_xticklabels(), ha="right")
     # Tick labels: day-month only
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
 
-    # Optional: control tick spacing
     ax.xaxis.set_major_locator(mdates.DayLocator(interval=2))
 
     # Year in bottom-right corner
@@ -410,7 +363,6 @@ for ax in axes[:, 0]:
             va='top'
         )
 
-#fig, axes = plt.subplots(3, 2, figsize=(8, 16))
 
 for col_idx,test in enumerate([list(tests.keys())[0]]):
     for row_idx, (p_id, p_label, lim_min, lim_max) in enumerate(params_info):
@@ -424,12 +376,11 @@ for col_idx,test in enumerate([list(tests.keys())[0]]):
         o_clean = o_vals[valid_mask]
 
         ax.plot([lim_min, lim_max], [lim_min, lim_max], "k--", lw=1.2, label="1:1 Perfect Agreement")
-        #ax.scatter(c_clean, o_clean, color=tests[test]['t_color'], edgecolors="black", s=50, alpha=0.75, zorder=3,
         #            label=f"LoCOS-wave")
         wf.density_scatter(c_clean, o_clean, ax=ax, s=5, cmap='jet', sort=True)
-                        
-    
-        
+
+
+
 
         # Analytical Linear Regression
         if len(c_clean) > 2 and np.var(c_clean) > 1e-12:
@@ -461,9 +412,6 @@ fig3_path = save_folder / "Fig6_density_comparison_ports_2023_v3.png"
 safe_savefig(fig, fig3_path, dpi=300)
 plt.close(fig)
 print(f"Saved: {fig3_path.name}")
-
-print("\nTask 1.1 execution completed successfully.")
-print("================================================================================")
 
 
 

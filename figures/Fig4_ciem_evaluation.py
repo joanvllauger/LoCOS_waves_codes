@@ -1,11 +1,9 @@
-"""Task 1.1: Spectral Estimation Baseline (FFT vs. Welch) for CIEM-LIM Experiment.
+"""Figure 4: Evaluate LoCOS-Wave spectral parameters against CIEM measurements.
 
-This script benchmarks different spectral estimation methods (Direct FFT vs.
-Welch periodogram with varying segment lengths) to convert bottom pressure
-measurements from the Onadetes wave gauge into sea surface elevation spectra.
-Estimates of significant wave height (Hm0), peak period (Tp), and mean period
-(Tm02) are systematically compared against the CIEM acoustic surface elevation
-gauge (ground truth).
+The active analysis uses Welch spectra for 1,024-sample sliding windows and
+compares Hm0, peak period, and Tm02 with CIEM acoustic surface-elevation
+measurements. The active parameter cutoff is 1 Hz; confirm this choice
+scientifically because an earlier comment described a 0.5 Hz baseline.
 
 Authors: Onadetes / LoCOS-Wave Project
 Date: 2026-09-23
@@ -34,21 +32,15 @@ sys.path.insert(0, r"../")
 import wave_functions as wf
 reload(wf)
 # ==============================================================================
-# 4. Main Benchmark & Comparative Analysis
+# Section 1: Load CIEM records and configure the active Welch analysis.
 # ==============================================================================
 
 """Execute Task 1.1 spectral estimation benchmark."""
-save_folder=Path.cwd() / "figures" 
+save_folder=Path.cwd() / "figures"
 
 data_file = Path.cwd() / ".." / ".." / "Experiment CIEM-LIM 202507" / "Onadetes_CIEM_40Hz.txt"
 if not data_file.exists():
     raise FileNotFoundError(f"Data file not found: {data_file}")
-
-print("================================================================================")
-print("TASK 1.1: Spectral Estimation Baseline (FFT vs. Welch) - CIEM Flume Benchmark")
-print("================================================================================")
-print(f"Data file: {data_file.name}")
-print(f"Flume depth: h = {wf.TOTAL_DEPTH:.3f} m, Sensor depth: z = -{wf.SENSOR_DEPTH:.3f} m")
 
 headers, data, dt = wf.load_ciem_data(data_file, target_fs=4.0)
 time = data[:, 0]
@@ -69,7 +61,7 @@ def spectrum(signal, method, nfft, depth_correction,fcut_method="correction", wi
         noise_factor=noise_factor, window=window)
 
 # --------------------------------------------------------------------------
-# B. Segment-by-Segment Evaluation (Matching Arduino 1024-sample Burst Size)
+# Section 2: Evaluate overlapping 1,024-sample CIEM and LoCOS-Wave bursts.
 # --------------------------------------------------------------------------
 segment_len = 1024       # 256 s burst window
 segment_step = 512       # 50% burst overlap
@@ -82,7 +74,7 @@ results = {
     "welch_256": {"hm0_ona": [], "hm0_ciem": [], "tp_ona": [], "tp_ciem": [], "tm02_ona": [], "tm02_ciem": [], "f_cut":[]}
 }
 
-# High-frequency cutoff baseline for Task 1.1: 0.5 Hz (T = 2 s)
+# Active upper frequency for wave-parameter calculation: 1 Hz.
 fc_baseline = 1
 
 for s_idx in range(3):
@@ -97,12 +89,12 @@ for s_idx in range(3):
             seg_ciem = ciem_s[st:st + segment_len]
 
 
-            # 4. Welch L=256 (7 segments of 256, 50% overlap)
+# Welch spectrum call uses nfft=512 and 50% overlap.
             p_ona4,f4,  df4,fc = spectrum(seg_ona, "welch", 512, True)
             p_ciem4,_,  _,_ = spectrum(seg_ciem, "welch", 512, False)
             hm0_o4, tp_o4, _, tm02_o4 = wf.calculate_wave_parameters(f4, p_ona4, df4, f_min=0.05, f_max=fc_baseline)
             hm0_c4, tp_c4, _, tm02_c4 = wf.calculate_wave_parameters(f4, p_ciem4, df4, f_min=0.05, f_max=fc_baseline)
-            
+
             results["welch_256"]["hm0_ona"].append(hm0_o4)
             results["welch_256"]["hm0_ciem"].append(hm0_c4)
             results["welch_256"]["tp_ona"].append(tp_o4)
@@ -110,12 +102,11 @@ for s_idx in range(3):
             results["welch_256"]["tm02_ona"].append(tm02_o4)
             results["welch_256"]["tm02_ciem"].append(tm02_c4)
             results["welch_256"]["f_cut"].append(fc)
-        
+
 
 # --------------------------------------------------------------------------
-# C. Statistical Performance Metrics
+# Section 3: Calculate parameter-comparison metrics and export the workbook.
 # --------------------------------------------------------------------------
-print("\n" + "=" * 90)
 
 method_labels = {
     "welch_256": "Welch (L=256, 50% ovl)",
@@ -180,10 +171,10 @@ for column_cells in worksheet.columns:
         len(str(cell.value)) for cell in column_cells
     ) + 2
 workbook.save(excel_path)
-print(f"Saved performance metrics to: {excel_path}")
+print(f"Saved performance metrics workbook: {excel_path.name}")
 
 # --------------------------------------------------------------------------
-# D. Publication Figures Generation
+# Section 4: Create parameter-series and spectral-method comparison panels.
 # --------------------------------------------------------------------------
 print("\nGenerating and saving publication-ready figures...")
 
@@ -201,8 +192,7 @@ def safe_savefig(fig_obj, target_path, dpi=300):
     shutil.move(str(tmp), str(target_path))
 
 
-# Figure 2: Time Series Evolution over Sliding Bursts with Experiment Separation
-#fig, axes = plt.subplots(3, 1, sharex=True, figsize=(14, 10))
+# Parameter time-series panels precede the scatter comparisons.
 
 params_info = [
     ("hm0", "$H_{m0}$ (m)", 0.4, 0.62),
@@ -227,8 +217,6 @@ exp_labels = [
 
 # Subplot 1: Hm0
 ax = axes[0,0]
-#ax.plot(x_indices, results["welch_512"]["hm0_ciem"], "k-o", lw=2.0, ms=5, label="CIEM Acoustic Truth")
-#ax.plot(x_indices, results["welch_512"]["hm0_ona"], "b-s", lw=1.6, ms=5, label="Onadetes Welch ($L=512$, $\\nu \\approx 5.8$)")
 ax.plot(x_indices, results["welch_256"]["hm0_ciem"],  "k-o", lw=2.0, ms=5, label="LIM's Acoustic sensor")
 ax.plot(x_indices, results["welch_256"]["hm0_ona"], "b-.d", lw=1.4, ms=4, label="LoCOS-wave")
 ax.axhline(y=0.45,color='g',linestyle='-',linewidth=1.5,label='$H_m=0.45 m$')
@@ -237,7 +225,6 @@ ax.set_title("Wave Parameter Evolution across Sliding Burst Windows (1024 sample
 (_, _, lim_min, lim_max)=params_info[0]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="lower right", framealpha=0.9)
 fig.legend(
     loc='upper left',
     bbox_to_anchor=(0.07, 0.68),
@@ -259,8 +246,6 @@ for x_pos, label_text in exp_labels:
 
 # Subplot 2: Tp
 ax = axes[1,0]
-#ax.plot(x_indices, results["welch_512"]["tp_ciem"], "k-o", lw=2.0, ms=5, label="CIEM Acoustic Truth")
-#ax.plot(x_indices, results["welch_512"]["tp_ona"], "b-s", lw=1.6, ms=5, label="Onadetes Welch ($L=512$)")
 ax.plot(x_indices, results["welch_256"]["tp_ciem"],  "k-o", lw=2.0, ms=5, label="CIEM Acoustic Truth")
 ax.plot(x_indices, results["welch_256"]["tp_ona"], "b-.d", lw=1.4, ms=4, label="Onadetes Welch ($L=256$)")
 ax.axhline(y=3.67,color='g',linestyle='-',linewidth=1.5,label='$T_p=3.67 s$')
@@ -268,12 +253,9 @@ ax.set_ylabel("$T_p$ (s)", fontsize=1.1 * FONT_SIZE)
 (_, _, lim_min, lim_max)=params_info[1]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="upper right", framealpha=0.9)
 
 # Subplot 3: Tm02
 ax = axes[2,0]
-#ax.plot(x_indices, results["welch_512"]["tm02_ciem"], "k-o", lw=2.0, ms=5, label="CIEM Acoustic Truth")
-#ax.plot(x_indices, results["welch_512"]["tm02_ona"], "b-s", lw=1.6, ms=5, label="Onadetes Welch ($L=512$)")
 ax.plot(x_indices, results["welch_256"]["tm02_ciem"],  "k-o", lw=2.0, ms=5, label="CIEM Acoustic Truth")
 ax.plot(x_indices, results["welch_256"]["tm02_ona"], "b-.d", lw=1.4, ms=4, label="Onadetes Welch ($L=256$)")
 ax.set_xlabel("Burst Window Index (256 s each, 50% overlap)", fontsize=1.1 * FONT_SIZE)
@@ -281,16 +263,12 @@ ax.set_ylabel("$T_{m02}$ (s)", fontsize=1.1 * FONT_SIZE)
 (_, _, lim_min, lim_max)=params_info[2]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-#ax.legend(loc="lower right",  framealpha=0.9)
 
 
-#plt.tight_layout()
 #fig2_path = save_folder / "Fig2a_timeseries_comparison.png"
 #safe_savefig(fig, fig2_path, dpi=300)
-#plt.close(fig)
-#print(f"Saved: {fig2_path.name}")
 
-# Figure 3: Comprehensive Multi-Method Scatter Plots (3x3 Grid: FFT, Welch L=512, Welch L=256)
+# Scatter panels compare the active Welch estimates with CIEM parameters.
 methods_to_plot = [
 
     ("welch_256", "Welch (L=256, 50% overlap)", "blue"),
@@ -299,7 +277,6 @@ methods_to_plot = [
 
 
 
-#fig, axes = plt.subplots(3, 2, figsize=(8, 16))
 
 for col_idx, (m_key, m_title, m_color) in enumerate(methods_to_plot):
     for row_idx, (p_id, p_label, lim_min, lim_max) in enumerate(params_info):
@@ -312,7 +289,7 @@ for col_idx, (m_key, m_title, m_color) in enumerate(methods_to_plot):
             ax.scatter(0.45, 0.45, color='g', edgecolors="black", s=100,label='$H_m=0.45 m$')
         elif row_idx==1:
             ax.scatter(3.67, 3.67, color='g', edgecolors="black", s=100,label='$T_p=3.67 s$')
-            
+
         valid_mask = np.isfinite(c_vals) & np.isfinite(o_vals)
         c_clean = c_vals[valid_mask]
         o_clean = o_vals[valid_mask]
@@ -361,8 +338,5 @@ fig3_path = save_folder / "Fig4_v2_scatter_comparison.png"
 safe_savefig(fig, fig3_path, dpi=300)
 plt.close(fig)
 print(f"Saved: {fig3_path.name}")
-
-print("\nTask 1.1 execution completed successfully.")
-print("================================================================================")
 
 
