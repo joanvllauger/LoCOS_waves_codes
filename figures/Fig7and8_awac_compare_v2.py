@@ -68,7 +68,7 @@ results = {
 }
 
 # Section 1: Load ADCP and LoCOS-Wave records and align their time series.
-folder = Path("../../Experiment La Marquesa 202502/")
+folder = Path("../Data/")
 file = "adcp_data.nc"
 
 filename = folder / file
@@ -88,10 +88,9 @@ results['adist']['raw']={'time':ta,'fc':[],
                         'tps':adcp['Tps_sl'].values}
 
 # Section 2: Calculate burst wave parameters and comparison metrics.
-"""Execute Task 1.1 spectral estimation benchmark."""
 save_folder=Path.cwd() / "figures"
 
-data_folder = Path.cwd() / ".." / ".."/"Experiment La Marquesa 202502"/ "onadetes"
+data_folder = Path.cwd() / ".."/"Data"/ "locos_la_marquesa"
 t,data = wf.load_ona_allfiles(data_folder)
 t=pd.to_datetime(t)
 
@@ -317,8 +316,6 @@ for column_cells in worksheet.columns:
 workbook.save(excel_path)
 print(f"Saved performance metrics workbook: {excel_path.name}")
 
-#%%
-
 # Section 5: Plot aligned bulk-parameter time series and save Figure 7.
 print("\nGenerating and saving publication-ready figures...")
 
@@ -525,12 +522,13 @@ for row_idx,test in enumerate(tests):
         )
 
 
-
+fcss=results["ona_std"]["fc"]
+fc=np.mean(fcss, where=np.isfinite(fcss))
 fig.tight_layout(rect=[0, 0, 1, 0.965], h_pad=2.5)
-fig.text(0.05, 0.49, 'Comparison between LoCOS and ADCP wave bulk parameters',
+fig.text(0.05, 0.49, f'Comparison between LoCOS and ADCP wave bulk parameters ($f_{{cutoff}}={fc:.2f}$ Hz)',
          ha='left', va='top',
          fontsize=16, fontweight='bold')
-fig.text(0.05, 0.98, 'Comparison between LoCOS and ADCP-Pressure wave bulk parameters',
+fig.text(0.05, 0.98, f'Comparison between LoCOS and ADCP-Pressure wave bulk parameters ($f_{{cutoff}}={fc:.2f}$ Hz)',
          ha='left', va='top',
          fontsize=16, fontweight='bold')
 plt.show()

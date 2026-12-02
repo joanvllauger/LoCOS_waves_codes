@@ -32,7 +32,6 @@ reload(wf)
 DEPTH=3.9
 FONT_SIZE = 14
 EXCEL_OUTPUT_FILE = "Table2a_port2022.xlsx"
-simar_file='../../Experiment Port de Palma 20221027 - 20221121/27380_57962_1813100008_WAVE_20221010065353_20230212075353.csv'
 
 plt.rcParams.update({"font.size": FONT_SIZE})
 
@@ -45,36 +44,6 @@ def spectrum(signal,dt=0.25,depth_correction=True,wall_correction=False,wall_dis
         wall_correction=wall_correction,
         wall_dist=wall_dist,
         noise_factor=noise_factor)
-
-
-# Read the CSV file
-df = pd.read_csv(
-    simar_file,
-    sep='\t',
-    skiprows=1,
-    na_values=-9999.9
-)
-
-# Extract each column into a different variable
-time_simar = pd.to_datetime(df.iloc[:, 0], format='%Y %m %d %H')
-
-hs = df.iloc[:, 1]          # Significant wave height (m)
-tm = df.iloc[:, 2]          # Mean period (s)
-tp = df.iloc[:, 3]          # Peak period (s)
-dir_mean = df.iloc[:, 4]    # Mean wave direction (degrees)
-
-hs_wind = df.iloc[:, 5]     # Wind sea significant wave height (m)
-dir_wind = df.iloc[:, 6]    # Wind sea mean direction (degrees)
-
-hs_swell1 = df.iloc[:, 7]   # First swell significant wave height (m)
-tm_swell1 = df.iloc[:, 8]   # First swell mean period (s)
-dir_swell1 = df.iloc[:, 9]  # First swell mean direction (degrees)
-
-hs_swell2 = df.iloc[:, 10]  # Second swell significant wave height (m)
-tm_swell2 = df.iloc[:, 11]  # Second swell mean period (s)
-dir_swell2 = df.iloc[:, 12] # Second swell mean direction (degrees)
-
-#        'ona0':{'tail':'steady','t_color':'red'}}
 
 tests = {'ports':{'t_color':'black'},
          'ona0':{'tail':'steady','t_color':'blue'}}
@@ -94,7 +63,7 @@ results = {
 
 from scipy.io import loadmat
 
-data = loadmat('../../Experiment Port de Palma 20221027 - 20221121/P0_puertos_2hz_v2.mat')
+data = loadmat('../Data/P0_puertos_2hz_2022.mat')
 sl=np.transpose(data['SL'])[0]
 
 def matlab_datenum_to_datetime64_array(dn):
@@ -126,8 +95,8 @@ time_hourly = ta[:n_hours * samples_per_hour] \
 """Execute Task 1.1 spectral estimation benchmark."""
 save_folder=Path.cwd() / "figures"
 
-data_folder = Path.cwd() / ".." / ".." /"Experiment Port de Palma 20221027 - 20221121/Port_Palma_20221121"
-general_folder = Path.cwd() / ".." / ".." /"Experiment Port de Palma 20221027 - 20221121"
+data_folder = Path.cwd() / ".." / "Data" / "locos_Palma_20221121"
+general_folder = Path.cwd() / ".." / "Data"
 
 t,data = wf.load_ona_allfiles(data_folder)
 
@@ -135,7 +104,7 @@ t,data = wf.load_ona_allfiles(data_folder)
 
 # Section 2: Evaluate each Port de Palma burst and calculate wave parameters.
 #%%
-tests = {'ona0':{'file':"Port_Palma_20221121",'t_color':'blue','noise_factor':65}}
+tests = {'ona0':{'file':"locos_Palma_20221121",'t_color':'blue','noise_factor':65}}
 
 summary_stats = {}
 excel_rows = []
@@ -195,12 +164,14 @@ for it,test in enumerate(tests.keys()):
                     ppp, fff,  df, fc = spectrum(signal,dt=dt,depth_correction=False,wall_correction=False)
                     plt.semilogy(fff,ppp,label=f'non corrected {test}')
                     plt.semilogy(fff,ppp,label=f'non corrected {test}')
+                    
             elif dev=='raw':
                 plt.figure()
                 plt.plot(signal)
                 bad_signal=signal.copy()
                 plt.title(f'QC failed for {dev} at {n}')
                 plt.show()
+            
         time=t.copy()
 
         results[test][dev]['time']=time
@@ -313,15 +284,6 @@ x_indices = results['ona0']['ports']['time'][t_ini:]
 
 t_fi=x_indices[-1]
 
-aux=np.where((time_simar>=x_indices[t_ini]) & (time_simar<=t_fi))[0]
-
-
-#
-#    (0.5 * (bursts_per_run - 1), "Experiment 160725_2"),
-#    (bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_3"),
-#    (2 * bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_4"),
-#]
-
 # Subplot 1: Hm0
 ax = axes[0,0]
 ax.plot(x_indices, results['ona0']["ports"]["hm0"][t_ini:],  color="k",ls='',marker='o', lw=1.4, ms=m_size, label="PdE's radar sensor")
@@ -336,9 +298,11 @@ fig.legend(
     bbox_to_anchor=(0.05, 0.68),
     ncol=4
 )
+fcss=results['ona0']['raw']['fc']
+fc=np.mean(fcss, where=np.isfinite(fcss))
 ax.text(
     0.02, 1.1,
-    f"1st Experiment from {x_indices[0].strftime('%Y-%m-%d')} to {x_indices[-1].strftime('%Y-%m-%d')}",
+    f"1st Experiment from {x_indices[0].strftime('%Y-%m-%d')} to {x_indices[-1].strftime('%Y-%m-%d')} ($f_{{cutof}}={fc:.2f}$ Hz)",
     transform=ax.transAxes,
     ha='left',
     va='bottom',fontsize=FONT_SIZE+3,
@@ -363,9 +327,6 @@ ax.set_ylabel("$T_{m02}$ (s)")
 (_, _, lim_min, lim_max)=params_info[2]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
-
-#fig2_path = save_folder / "Fig2a_timeseries_comparison.png"
-#safe_savefig(fig, fig2_path, dpi=300)
 
 # Section 5: Plot density scatter comparisons with port radar measurements.
 methods_to_plot = [
@@ -404,9 +365,6 @@ for col_idx,test in enumerate([list(tests.keys())[0]]):
         #            label=f"LoCOS-wave")
         wf.density_scatter(c_clean, o_clean, ax=ax, s=5, cmap='jet', sort=True)
 
-
-
-
         # Analytical Linear Regression
         if len(c_clean) > 2 and np.var(c_clean) > 1e-12:
             slope = np.cov(c_clean, o_clean)[0, 1] / np.var(c_clean)
@@ -439,3 +397,5 @@ plt.close(fig)
 print(f"Saved: {fig3_path.name}")
 
 
+
+# %%

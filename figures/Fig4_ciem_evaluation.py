@@ -38,7 +38,7 @@ reload(wf)
 """Execute Task 1.1 spectral estimation benchmark."""
 save_folder=Path.cwd() / "figures"
 
-data_file = Path.cwd() / ".." / ".." / "Experiment CIEM-LIM 202507" / "Onadetes_CIEM_40Hz.txt"
+data_file = Path.cwd() / ".." / "Data" / "Onadetes_CIEM_40Hz.txt"
 if not data_file.exists():
     raise FileNotFoundError(f"Data file not found: {data_file}")
 
@@ -221,7 +221,7 @@ ax.plot(x_indices, results["welch_256"]["hm0_ciem"],  "k-o", lw=2.0, ms=5, label
 ax.plot(x_indices, results["welch_256"]["hm0_ona"], "b-.d", lw=1.4, ms=4, label="LoCOS-wave")
 ax.axhline(y=0.45,color='g',linestyle='-',linewidth=1.5,label='$H_m=0.45 m$')
 ax.set_ylabel("$H_{m0}$ (m)", fontsize=1.1 * FONT_SIZE)
-ax.set_title("Wave Parameter Evolution across Sliding Burst Windows (1024 samples / 256 s each)", fontsize=1.2 * FONT_SIZE, pad=22)
+ax.set_title(f"Wave Parameter Evolution across Sliding Burst Windows (1024 samples / $f_{{cut}}={fc:.2f}$ Hz) ", fontsize=1.2 * FONT_SIZE, pad=22)
 (_, _, lim_min, lim_max)=params_info[0]
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)

@@ -68,7 +68,7 @@ results = {
 
 from scipy.io import loadmat
 
-data = loadmat('../../Experiment Port de Palma 20230118 - 20230210/P0_puertos_2hz_v2.mat')
+data = loadmat('../Data/P0_puertos_2hz_2023.mat')
 sl=np.transpose(data['SL'])[0]
 
 def matlab_datenum_to_datetime64_array(dn):
@@ -97,19 +97,17 @@ time_hourly = ta[:n_hours * samples_per_hour] \
     .reshape(n_hours, samples_per_hour)[:, 0]
 
 # Section 1: Load Port de Palma records and configure analysis outputs.
-"""Execute Task 1.1 spectral estimation benchmark."""
 save_folder=Path.cwd() / "figures"
 
-data_folder = Path.cwd() / ".." /  ".." /"Experiment Port de Palma 20230118 - 20230210" /"onadeta0_Palma_20230210"
-general_folder = Path.cwd() / ".." / ".." / "Experiment Port de Palma 20230118 - 20230210"
-
+data_folder = Path.cwd() / ".." /  "Data" /"locos0_Palma_20230210"
+general_folder = Path.cwd() / ".." / "Data"
 t,data = wf.load_ona_allfiles(data_folder)
 
 # The hourly port-signal interpolation alternative is inactive.
 
 # Section 2: Evaluate each experiment burst and calculate wave parameters.
 #%%
-tests = {'ona0':{'file':"onadeta0_Palma_20230210",'t_color':'blue','noise_factor':65}}
+tests = {'ona0':{'file':"locos0_Palma_20230210",'t_color':'blue','noise_factor':65}}
 
 summary_stats = {}
 excel_rows = []
@@ -310,9 +308,11 @@ fig.legend(
     bbox_to_anchor=(0.05, 0.68),
     ncol=4
 )
+fcss=results['ona0']['raw']['fc']
+fc=np.mean(fcss, where=np.isfinite(fcss))
 ax.text(
     0.02, 1.1,
-    f"2nd Experiment from {x_indices[0].strftime('%Y-%m-%d')} to {x_indices[-1].strftime('%Y-%m-%d')}",
+    f"2nd Experiment from {x_indices[0].strftime('%Y-%m-%d')} to {x_indices[-1].strftime('%Y-%m-%d')} ($f_{{cutof}}={fc:.2f}$ Hz)",
     transform=ax.transAxes,
     ha='left',
     va='bottom',fontsize=FONT_SIZE+3,
@@ -415,3 +415,5 @@ print(f"Saved: {fig3_path.name}")
 
 
 
+
+# %%

@@ -1,16 +1,14 @@
-"""Supplementary Figure 2: Compare LoCOS-Wave and port radar data for 2022.
+"""Supplementary figures: Compare LoCOS-Wave and Port de Palma data for 2022.
 
-The script evaluates two configured LoCOS-Wave noise-factor series against
-Port de Palma radar measurements and exports the supplementary time-series,
-density-scatter figures, and performance workbook.
+The script evaluates two LoCOS-Wave noise-factor series against the 2022 port
+radar record and exports wave-parameter comparisons and a performance workbook.
 
 Authors: Onadetes / LoCOS-Wave Project
 Date: 2026-09-23
 """
-#%%
+# Import dependencies and configure spectral estimation.
 from pathlib import Path
 import matplotlib
-#matplotlib.use("Agg")  # Non-interactive backend for automated figure generation
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,8 +28,7 @@ import wave_functions as wf
 reload(wf)
 DEPTH=3.9
 FONT_SIZE = 14
-EXCEL_OUTPUT_FILE = "SI2_port2022.xlsx"
-simar_file='../Experiment Port de Palma 20221027 - 20221121/27380_57962_1813100008_WAVE_20221010065353_20230212075353.csv'
+EXCEL_OUTPUT_FILE = "SI3_port2022.xlsx"
 
 plt.rcParams.update({"font.size": FONT_SIZE})
 
@@ -44,36 +41,6 @@ def spectrum(signal,dt=0.25,depth_correction=True,wall_correction=False,wall_dis
         wall_correction=wall_correction,
         wall_dist=wall_dist,
         noise_factor=noise_factor)
-
-
-# Read the CSV file
-df = pd.read_csv(
-    simar_file,
-    sep='\t',
-    skiprows=1,
-    na_values=-9999.9
-)
-
-# Extract each column into a different variable
-time_simar = pd.to_datetime(df.iloc[:, 0], format='%Y %m %d %H')
-
-hs = df.iloc[:, 1]          # Significant wave height (m)
-tm = df.iloc[:, 2]          # Mean period (s)
-tp = df.iloc[:, 3]          # Peak period (s)
-dir_mean = df.iloc[:, 4]    # Mean wave direction (degrees)
-
-hs_wind = df.iloc[:, 5]     # Wind sea significant wave height (m)
-dir_wind = df.iloc[:, 6]    # Wind sea mean direction (degrees)
-
-hs_swell1 = df.iloc[:, 7]   # First swell significant wave height (m)
-tm_swell1 = df.iloc[:, 8]   # First swell mean period (s)
-dir_swell1 = df.iloc[:, 9]  # First swell mean direction (degrees)
-
-hs_swell2 = df.iloc[:, 10]  # Second swell significant wave height (m)
-tm_swell2 = df.iloc[:, 11]  # Second swell mean period (s)
-dir_swell2 = df.iloc[:, 12] # Second swell mean direction (degrees)
-
-#        'ona0':{'tail':'steady','t_color':'red'}}
 
 tests = {'ports':{'t_color':'black'},
          'ona0':{'tail':'steady','t_color':'blue'},
@@ -94,9 +61,10 @@ results = {
             'ports': categories.copy()}
 }
 
+# Load and prepare the 2022 Port de Palma radar record.
 from scipy.io import loadmat
 
-data = loadmat('../Experiment Port de Palma 20221027 - 20221121/P0_puertos_2hz_v2.mat')
+data = loadmat('../Data/P0_puertos_2hz_2022.mat')
 sl=np.transpose(data['SL'])[0]
 
 def matlab_datenum_to_datetime64_array(dn):
@@ -124,21 +92,19 @@ sl_hourly = np.nanmean(
 time_hourly = ta[:n_hours * samples_per_hour] \
     .reshape(n_hours, samples_per_hour)[:, 0]
 
-# Section 1: Configure dependencies, 2022 inputs, and output names.
-"""Execute Task 1.1 spectral estimation benchmark."""
+# Section 1: Load the 2022 LoCOS-Wave bursts and configure output locations.
 save_folder=Path.cwd() / "figures"
 
-data_folder = Path.cwd() / ".." / "Experiment Port de Palma 20221027 - 20221121/Port_Palma_20221121"
-general_folder = Path.cwd() / ".." / "Experiment Port de Palma 20221027 - 20221121"
+data_folder = Path.cwd() / ".." / "Data" /"locos_Palma_20221121"
+general_folder = Path.cwd() / ".." / "Data"
 
 t,data = wf.load_ona_allfiles(data_folder)
 
-# The hourly port-signal interpolation alternative is inactive.
+# The script compares the configured radar and LoCOS-Wave series.
 
-# Section 2: Evaluate each radar and LoCOS-Wave burst.
-#%%
-tests = {'ona0':{'file':"Port_Palma_20221121",'t_color':'blue','noise_factor':65},
-         'ona2':{'file':"Port_Palma_20221121",'t_color':'blue','noise_factor':150}}
+# Section 2: Evaluate the radar and LoCOS-Wave bursts.
+tests = {'ona0':{'file':"locos_Palma_20221121",'t_color':'blue','noise_factor':65},
+         'ona2':{'file':"locos_Palma_20221121",'t_color':'blue','noise_factor':150}}
 
 summary_stats = {}
 excel_rows = []
@@ -216,12 +182,12 @@ for it,test in enumerate(tests.keys()):
                 rmse = np.sqrt(np.mean((o - c)**2))
                 si = (rmse / np.mean(c)) * 100.0 if np.mean(c) > 0 else np.nan
                 r = np.corrcoef(o, c)[0, 1] if len(o) > 2 else np.nan
-
-                summary_stats[test][cat] = {"bias": bias, "rmse": rmse, "si": si, "r": r}
+                rel_err=np.mean(np.abs(o-c)/c)
+                summary_stats[test][cat] = {"bias": bias, "rmse": rmse, "si": rel_err*100, "r": r}
                 p_upper = cat.upper() if cat != "hm0" else "Hm0"
                 excel_rows.append([
                     cat, p_upper, excel_number(np.mean(c)), excel_number(np.mean(o)),
-                    excel_number(bias), excel_number(rmse), excel_number(si), excel_number(r),
+                    excel_number(bias), excel_number(rmse), excel_number(rel_err*100), excel_number(r),
                 ])
 
 
@@ -236,7 +202,7 @@ worksheet = workbook.active
 worksheet.title = "Performance Metrics"
 worksheet.append([
     "Spectral Method", "Param", "Acoustic Mean", "LoCOS-Wave Mean",
-    "Bias", "RMSE", "SI (%)", "r",
+    "Bias", "RMSE", "RE (%)", "r",
 ])
 for row in excel_rows:
     worksheet.append(row)
@@ -262,8 +228,7 @@ workbook.save(excel_path)
 print(f"Saved performance metrics workbook: {excel_path.name}")
 
 
-#%%
-# Section 4: Plot wave-parameter time series for the supplement.
+# Section 4: Prepare publication-figure output and plot wave-parameter series.
 print("\nGenerating and saving publication-ready figures...")
 
 def safe_savefig(fig_obj, target_path, dpi=300):
@@ -280,8 +245,7 @@ def safe_savefig(fig_obj, target_path, dpi=300):
     shutil.move(str(tmp), str(target_path))
 
 
-# Section 3: Plot port radar and both LoCOS-Wave parameter series.
-#%%
+# Plot the 2022 port radar and both LoCOS-Wave parameter series.
 m_size=3
 
 plt.rcParams.update({"font.size": FONT_SIZE})
@@ -305,11 +269,6 @@ t_fi=x_indices[-1]
 aux=np.where((time_simar>=x_indices[t_ini]) & (time_simar<=t_fi))[0]
 
 
-#
-#    (0.5 * (bursts_per_run - 1), "Experiment 160725_2"),
-#    (bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_3"),
-#    (2 * bursts_per_run + 0.5 * (bursts_per_run - 1), "Experiment 160725_4"),
-#]
 
 # Subplot 1: Hm0
 ax = axes[0]
@@ -324,15 +283,7 @@ ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
 ax.legend(
     loc='upper left',ncol=4
-    #bbox_to_anchor=(0.05, 0.68),
 )
-#    -0.08, 1.1,
-#    f"(a) 1st Experiment from {x_indices[0].strftime('%Y-%m-%d')} to {x_indices[-1].strftime('%Y-%m-%d')}",
-#    transform=ax.transAxes,
-#    ha='left',
-#    va='bottom',fontsize=FONT_SIZE+3,
-#    fontweight='bold'
-#)
 
 # Subplot 2: Tp
 ax = axes[1]
@@ -356,10 +307,8 @@ ax.set_ylabel("$T_{m02}$ (s)")
 ax.set_ylim(lim_min, lim_max)
 ax.grid(True, linestyle="--", alpha=0.6)
 
-#fig2_path = save_folder / "Fig2a_timeseries_comparison.png"
-#safe_savefig(fig, fig2_path, dpi=300)
 
-# Section 5: Plot density scatter comparisons for both noise-factor series.
+# Section 5: Plot density-scatter comparisons for both noise-factor series.
 methods_to_plot = [
     ("ports", "Direct FFT (N=1024, Boxcar)", "red"),
     ("interp", "Welch (L=256, 50% overlap)", "blue"),
@@ -381,7 +330,7 @@ for ax in axes:
     )
 
 plt.tight_layout()
-fig3_path = save_folder / "SI2_density_comparison_2022a.png"
+fig3_path = save_folder / "SI3_2022a_density_comparison.png"
 safe_savefig(fig, fig3_path, dpi=300)
 plt.close(fig)
 print(f"Saved: {fig3_path.name}")
@@ -403,7 +352,6 @@ for col_idx,test in enumerate(tests.keys()):
         o_clean = o_vals[valid_mask]
 
         ax.plot([lim_min, lim_max], [lim_min, lim_max], "k--", lw=1.2, label="1:1 Perfect Agreement")
-        #            label=f"LoCOS-wave")
         wf.density_scatter(c_clean, o_clean, ax=ax, s=5, cmap='jet', sort=True)
 
         # Analytical Linear Regression
@@ -428,9 +376,9 @@ for col_idx,test in enumerate(tests.keys()):
                 fontweight='bold'
 )
 
-            ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, SI={st['si']:.1f}%, r={st['r']:.3f}")
+            ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, RE={st['si']:.1f}%, r={st['r']:.3f}")
         else:
-            ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, SI={st['si']:.1f}%, r={st['r']:.3f}")
+            ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, RE={st['si']:.1f}%, r={st['r']:.3f}")
         ax.grid(True, linestyle="--", alpha=0.6)
         handles, labels = ax.get_legend_handles_labels()
         ax.legend(
@@ -453,7 +401,6 @@ for row_idx, (p_id, p_label, lim_min, lim_max) in enumerate(params_info):
     o_clean = o_vals[valid_mask]
 
     ax.plot([lim_min, lim_max], [lim_min, lim_max], "k--", lw=1.2, label="1:1 Perfect Agreement")
-    #            label=f"LoCOS-wave")
     wf.density_scatter(c_clean, o_clean, ax=ax, s=5, cmap='jet', sort=True)
 
     # Analytical Linear Regression
@@ -475,9 +422,9 @@ for row_idx, (p_id, p_label, lim_min, lim_max) in enumerate(params_info):
                         ha='left',
                         va='bottom',fontsize=FONT_SIZE+3,
                         fontweight='bold')
-        ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, SI={st['si']:.1f}%, r={st['r']:.3f}")
+        ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, RE={st['si']:.1f}%, r={st['r']:.3f}")
     else:
-        ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, SI={st['si']:.1f}%, r={st['r']:.3f}")
+        ax.set_title(f"{p_label}: RMSE={st['rmse']:.3f},\nBias={st['bias']:+.3f}, RE={st['si']:.1f}%, r={st['r']:.3f}")
     ax.grid(True, linestyle="--", alpha=0.6)
     handles, labels = ax.get_legend_handles_labels()
     ax.legend(
@@ -490,7 +437,7 @@ plt.tight_layout()
 fig.subplots_adjust(hspace=0.55)
 fig.subplots_adjust(top=0.93)
 
-fig3_path = save_folder / "SI2_density_comparison_2022b.png"
+fig3_path = save_folder / "SI3_2022b_density_comparison.png"
 safe_savefig(fig, fig3_path, dpi=300)
 plt.close(fig)
 print(f"Saved: {fig3_path.name}")
